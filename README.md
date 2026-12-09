@@ -44,14 +44,14 @@ Use `watp.NewPayload(...)` and, for nested JSON objects that must stay ordered, 
 ## Local validation
 
 ```bash
-cd /Applications/XAMPP/xamppfiles/htdocs/watp/sdk/go
+cd watp-sdk-go
 go test ./...
 ```
 
 ## Minimal example
 
 ```bash
-cd /Applications/XAMPP/xamppfiles/htdocs/watp/sdk/go
+cd watp-sdk-go
 go run ./examples/minimal
 ```
 
@@ -113,3 +113,14 @@ This initial scaffold does not include:
 - cryptographic verification of `signature`
 - registry or discovery support
 - builders for `HASH_PROPOSAL` or `HASH_WAITING_HUMAN`
+
+## Node signatures (Ed25519) and receipts
+
+`SignNodeEd25519(seed, sender, hash)` signs `"WATP-ED25519-V1\n" + sender + "\n" + hash` and returns `ed25519=<128 hex>`;
+`VerifyNodeEd25519(pub, sender, hash, signature)` checks it. The hosted trail at https://watp.wortic.com returns a receipt
+signed the same way, with `watp.wortic.com` as the sender; the node public key is at https://watp.wortic.com/api/v1/node.
+
+## Hosted trail
+
+Record negotiations with a receipt signed by the node at https://watp.wortic.com (REST, MCP and A2A). Free plan with
+1,000 messages a month: https://watp.wortic.com/precos. Quick start: https://watp.wortic.com/docs#comecar
